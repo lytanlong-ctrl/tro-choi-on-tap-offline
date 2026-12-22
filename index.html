@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tri thức Khoa học Tự nhiên · KHTN 7 · V4</title>
+<style>
+:root{color-scheme:dark;--bg:#101c17;--panel:#192921;--line:#3a5045;--ink:#f4f4e8;--dim:#bdcec1;--lime:#d8f98c;--yellow:#ffe0a0;--red:#ffc1aa;--teal:#087f8c;--sky:#d7f4ed;font:18px/1.5 system-ui,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,select,input{font:inherit}button,select{color:inherit;background:#24382c;border:1px solid var(--line);border-radius:12px;padding:.57rem .9rem;cursor:pointer}button:hover:not(:disabled),select:hover{border-color:var(--lime)}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}button.primary{background:var(--lime);color:#152416;border-color:var(--lime);font-weight:800}button.quiet{background:transparent}button[aria-pressed=true]{border-color:var(--lime);color:var(--lime)}label,summary{cursor:pointer}input[type=checkbox],input[type=range]{accent-color:#90bc42}input[type=checkbox]{width:1.2rem;height:1.2rem;vertical-align:middle}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.2}header{border-bottom:1px solid var(--line);background:#14241b}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:.8rem}.wrap{width:min(1320px,94vw);margin-inline:auto}.brand{display:flex;align-items:center;gap:.65rem;font-weight:800}.brand span{color:var(--lime);font-size:1.35rem}.row,.toolbar,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}.toolbar{justify-content:flex-end}.hero{position:relative;overflow:hidden;margin:1.4rem 0;padding:clamp(1.3rem,4vw,3.4rem);background:radial-gradient(ellipse at 85% 30%,#394b31 0%,transparent 52%),#1b3224;border:1px solid #495c42;border-radius:25px}.hero h1{font-size:clamp(2.4rem,6.2vw,5rem);max-width:23ch;color:var(--lime);letter-spacing:-.045em}.hero p{margin-top:1rem;color:var(--ink);max-width:36ch}.orbit{position:absolute;right:7%;top:50%;translate:0 -50%;width:min(28vw,330px);aspect-ratio:1;border:1px solid #729051;border-radius:50%;pointer-events:none;background:repeating-radial-gradient(circle,#6a8a434a 0 1px,transparent 2px 23px)}.orbit::before,.orbit::after{content:"";position:absolute;inset:4% 29%;border:1px solid #c0db80;border-radius:50%;transform:rotate(43deg)}.orbit::after{transform:rotate(-43deg)}.orbit i{position:absolute;inset:44%;background:var(--lime);border-radius:50%;box-shadow:0 0 42px #c7ed77}.catalog{display:grid;grid-template-columns:minmax(240px,360px) 1fr;gap:1rem;margin-bottom:2rem;align-items:start}.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(1rem,2.4vw,2rem)}.chapterlist{display:grid;gap:.45rem;margin-top:.8rem}.chapterlist button,.lesson{display:flex;text-align:left;align-items:center;justify-content:space-between;gap:.7rem;width:100%}.muted{color:var(--dim)}.eyebrow{color:var(--lime);font-weight:750;font-size:.86rem;letter-spacing:.05em}.catalog h2{margin:.2rem 0 .8rem}.lessonlist{list-style:none;padding:0;display:grid;gap:.55rem;margin:1rem 0 0}.lesson .number{color:var(--lime);min-width:3.3rem;font-weight:700}.lesson .title{flex:1}.crumb{margin:1rem 0;color:var(--dim)}.sessionHead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.55rem;margin-bottom:1rem}.sessionHead h1{font-size:clamp(1.3rem,3vw,2.2rem);margin:.2rem 0}.sessionHead select{max-width:min(100%,30ch)}.question{min-height:360px}.question h2{font-size:clamp(1.45rem,3.75vw,3.1rem);margin:.65rem 0 1.1rem;max-width:39ch}.optiongrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.optiongrid button{text-align:left;display:flex;gap:.8rem;align-items:center;font-size:clamp(1.1rem,2.1vw,1.55rem);min-height:3.4rem}.optiongrid .key{color:var(--lime);font-weight:800}.optiongrid button.wrong{border-color:var(--red);color:var(--red)}.optiongrid button.right{border-color:var(--lime);color:var(--lime)}.hint,.feedback,.notice{border-radius:12px;padding:.65rem .9rem;margin-top:.7rem;background:#2b402f}.feedback[hidden],.hint[hidden]{display:none}.feedback.bad{background:#46312b;color:var(--red)}.feedback.good{color:var(--lime)}.actions{margin-top:1rem}.nav{display:flex;justify-content:space-between;gap:.55rem;margin:.85rem 0 1.5rem;flex-wrap:wrap}.questionlist{display:flex;gap:.35rem;flex-wrap:wrap;margin:.8rem 0 1rem}.questionlist button{min-width:2.45rem;padding:.35rem}.questionlist .done{box-shadow:inset 0 -3px #a1c778}.board-text{font-size:clamp(1.05rem,2.5vw,1.45rem)}.match{display:grid;gap:.6rem}.match label{display:grid;grid-template-columns:minmax(140px,1fr) 2.8fr;align-items:center;gap:.7rem}.match select{width:100%;font-size:1rem}.match select[aria-invalid=true]{border-color:var(--red)}.labbox,.question-visual{color:#183728;background:#eff7e7;border-radius:14px;padding:.7rem 1rem;margin:.6rem 0}.labbox button,.labbox select{color:#173727;background:white;border-color:#829d89}.labbox .notice{background:#cfe9c6}.labbox .diagram-steps{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin:.7rem 0}.labbox #lab-stage{margin:.5rem 0}.labbox svg,.question-visual svg{display:block;width:min(100%,610px);max-height:315px;margin:auto}.labbox p{margin:.45rem 0}.labbox input[type=range]{vertical-align:middle}.labbox label{margin-right:.65rem}.question-visual{width:min(100%,620px)}.donebox{text-align:center;padding-block:2.5rem}.donebox .row{justify-content:center;margin-top:1rem}.donebox h2{margin:.5rem auto}.settings{padding:.6rem 0}.settings .row{padding:.5rem 0}.settings button{padding:.3rem .6rem}footer{color:var(--dim);font-size:.84rem;padding:0 0 1rem}footer summary{width:fit-content}footer p{margin-top:.35rem}:fullscreen{overflow:auto}
+@media(max-width:720px){.catalog,.optiongrid,.match label{grid-template-columns:1fr}.chapterlist{grid-template-columns:repeat(2,minmax(0,1fr))}.chapterlist button{font-size:.88rem}.orbit{opacity:.25;right:-2%;width:48vw}.hero p,.hero h1{position:relative;z-index:1}header .wrap{align-items:flex-start}.toolbar button{font-size:.84rem;padding:.45rem}.questionlist{gap:.25rem}.questionlist button{min-width:2.15rem}.lesson .number{min-width:2.75rem}}
+@media(max-width:370px){.chapterlist{grid-template-columns:1fr}.toolbar{justify-content:flex-start}header .wrap{display:block}.toolbar{margin-top:.4rem}}
+
+@media(min-width:850px){
+ .labbox .illustration{display:grid;grid-template-columns:minmax(210px,.8fr) minmax(500px,2fr);gap:0 1rem;align-items:center}
+ .labbox .lab-controls h3{margin-bottom:.5rem}
+ .labbox svg{max-height:235px}
+ .question:has(.labbox) h2{font-size:clamp(1.45rem,3vw,2.5rem);margin-bottom:.7rem}
+ .question:has(.labbox){padding-block:1rem}
+}
+@media(max-width:720px){
+ header .wrap{flex-wrap:wrap;align-items:center;gap:.45rem}
+ header .toolbar{gap:.3rem}
+ .sessionHead .row{gap:.35rem}
+ .sessionHead button{padding:.42rem .58rem;font-size:.86rem}
+}
+.model-board{margin:.65rem 0 1rem;background:#edf5e7;color:#16382e;border-radius:15px;padding:.8rem 1rem}
+.model-board figcaption{font-weight:850;font-size:1.12rem;margin-bottom:.45rem}
+.model-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+.model-item{display:flex;align-items:center;gap:.55rem;border:1px solid #b9cbbd;border-radius:11px;padding:.45rem .55rem;min-height:2.45rem}
+.model-num{flex:none;display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:#225945;color:#fff;font-weight:800}
+.model-svg{display:block;width:min(100%,490px);max-height:140px;margin:.3rem auto .55rem;color:#16382e}
+.model-item .model-svg{max-height:75px;margin:0 auto}
+.flow,.solution-model{display:flex;gap:.32rem;align-items:center;flex-wrap:wrap}
+.flow-node{background:#e0ecda;border-radius:6px;padding:.05rem .3rem}
+.flow-arrow{font-weight:900;color:#276950}
+.short-input{margin-top:.65rem}.short-input input{width:7rem;padding:.5rem;border-radius:10px;border:2px solid var(--line);background:#eef7eb;color:#182a1d;font-weight:800;letter-spacing:.12em}
+.optiongrid button.wrong:not(:disabled){box-shadow:inset 4px 0 var(--red)}
+.question:has(.model-board) h2{font-size:clamp(1.4rem,3vw,2.45rem)}
+.question:has(.model-board) .optiongrid button{font-size:clamp(1rem,1.7vw,1.35rem)}
+@media(max-width:620px){.model-cards{grid-template-columns:1fr}.model-item{font-size:.95rem}.model-item .model-svg{max-height:52px}.hero h1{font-size:clamp(2rem,8vw,3.2rem)}}
+
+@media(min-width:900px){
+ .model-board.model-with-svg{display:grid;grid-template-columns:minmax(300px,.75fr) 1.25fr;align-items:center;column-gap:1rem}
+ .model-board.model-with-svg figcaption{grid-column:1/-1}
+ .model-board.model-with-svg .model-svg{margin-block:.1rem}
+}
+
+:root[data-palette]{
+ --bg:hsl(var(--theme-hue) 30% var(--theme-light));
+ --panel:hsl(var(--theme-hue) 29% calc(var(--theme-light) + 7%));
+ --line:hsl(var(--theme-hue) 23% 43%);
+ --ink:#fffdf4;
+ --dim:hsl(var(--theme-hue) 32% 89%);
+ --lime:hsl(var(--theme-hue) 82% 83%);
+ --yellow:#ffe0a0;
+ --theme-button:hsl(var(--theme-hue) 32% calc(var(--theme-light) + 12%));
+ --theme-deep:hsl(var(--theme-hue) 58% 14%);
+}
+:root[data-palette] body{
+ background:radial-gradient(ellipse at 91% 2%,hsl(var(--theme-secondary) 58% 31% / .34),transparent 45%),var(--bg);
+
+ min-height:100vh;
+}
+:root[data-palette] header{background:var(--bg)}
+:root[data-palette] button,:root[data-palette] select{background:var(--theme-button)}
+:root[data-palette] button.quiet{background:transparent}
+:root[data-palette] button.primary{background:var(--lime);color:var(--theme-deep)}
+:root[data-palette] .question{border-top:4px solid var(--lime)}
+:root[data-palette] .hint,:root[data-palette] .feedback{background:hsl(var(--theme-hue) 32% 28%)}
+:root[data-palette] .feedback.bad{background:#4f2e2b}
+:root[data-palette] .labbox button,:root[data-palette] .labbox select{background:#fff;border-color:#829d89;color:#173727}
+:root[data-palette] .model-board{background:hsl(var(--theme-hue) 37% 94%);color:#182a26}
+:root[data-palette] .model-num{background:var(--theme-deep)}
+:root[data-palette] .questionlist .done{box-shadow:inset 0 -3px var(--lime)}
+#audioToggle[aria-pressed="true"]{border-style:dashed}
+.lesson-swatch{flex:none;width:.75rem;height:.75rem;border-radius:50%;background:hsl(var(--swatch) 82% 72%);box-shadow:0 0 0 2px #fff3}
+.review-jump{display:grid;gap:.55rem;margin:.7rem 0 1rem}
+.review-jump .row{gap:.35rem}
+.review-jump .row b{width:8.5rem;color:var(--dim);font-size:.84rem}
+.review-jump .questionlist{margin:0}
+@media(max-width:720px){.review-jump .row b{width:100%}}
+
+
+:root .optiongrid button.right:disabled{opacity:1;background:#234a37;border-color:#99e4b2;color:#dbffe6}
+:root .optiongrid button.wrong:not(:disabled){background:#4f2e2b;border-color:#ffc1aa;color:#ffddd1}
+:root .feedback.good{background:#234a37;color:#dbffe6}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><span aria-hidden="true">✳</span> Tri thức Khoa học Tự nhiên</div><div class="toolbar"><button id="audioToggle" type="button" aria-pressed="false">Tắt giọng đọc</button><button id="home" type="button">Chọn bài</button><button id="fullscreen" type="button">Toàn màn hình</button></div></div></header>
+<main id="screen" class="wrap"></main>
+<footer class="wrap"><p>Trò chơi chạy ngoại tuyến. Tính năng đọc câu hỏi cần giọng tiếng Việt có sẵn trên thiết bị.</p></footer>
+<script src="questions.js"></script>
+<script>
+"use strict";
+
+
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const groups = [...new Set(lessons.map(l => l.chapter))];
+const groupNames = groups;
+const phases = ["Nhớ kiến thức","Hiểu kiến thức","Vận dụng","Khám phá"];
+const labNotes = {};
+const nearPairs = [[1,2]];
+let groupIndex = 0;
+let game = null;
+let current = 0;
+let settings = {score:false, timer:false};
+let timerStarted = 0;
+let timerAccumulated = 0;
+let retry = false;
+let muted = readAudioPreference();
+let speechRequest=0;
+let pendingVoice=null;
+
+const themeHues=Array.from({length:42},(_,i)=>Math.round(((i*17)%42)*360/42));
+const backgroundLightness=[13,15,17,12,14,16];
+function theme(lesson,index){
+ const root=document.documentElement;
+ const hue=lesson?themeHues[lesson-1]:(themeHues[(index*4)%42]+16)%360;
+ const light=lesson?backgroundLightness[(lesson-1)%6]:15;
+ root.dataset.palette=lesson?"lesson-"+lesson:"review-"+index;
+ root.style.setProperty("--theme-hue",hue);
+ root.style.setProperty("--theme-light",light+"%");
+ root.style.setProperty("--theme-secondary",(hue+42)%360);
+}
+function resetTheme(){
+ const root=document.documentElement;
+ delete root.dataset.palette;
+ ["--theme-hue","--theme-light","--theme-secondary"].forEach(key=>root.style.removeProperty(key));
+}
+function readAudioPreference(){
+ try{return localStorage.getItem("khtn7-v3-muted")==="1";}catch{return false;}
+}
+function updateAudioToggle(){
+ const button=$("audioToggle");
+ button.setAttribute("aria-pressed",String(muted));
+ button.textContent=muted?"Bật giọng đọc":"Tắt giọng đọc";
+}
+function toggleAudio(){
+ muted=!muted;
+ try{localStorage.setItem("khtn7-v3-muted",muted?"1":"0");}catch{}
+ updateAudioToggle();
+ if(muted){stopSpeech();return;}
+ if(game&&current<game.tasks.length)speak(entry()[0].prompt);
+}
+function voiceStatus(message){const node=$("voiceStatus");if(node)node.textContent=message;}
+function stopSpeech(){
+ speechRequest++;
+ pendingVoice=null;
+ window.speechSynthesis?.cancel();
+ voiceStatus("");
+}
+function speak(message){
+ stopSpeech();
+ if(muted){voiceStatus("Giọng đọc đang tắt.");return;}
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){voiceStatus("Trình duyệt này chưa hỗ trợ giọng đọc.");return;}
+ playVoice(message,speechRequest,true);
+}
+function playVoice(message,request,waitForVoices){
+ if(muted||request!==speechRequest)return;
+ const voices=window.speechSynthesis.getVoices();
+ const available=voices.filter(voice=>/^vi(?:[-_]|$)/i.test(voice.lang));
+ const voice=available.find(v=>v.localService)||available[0];
+ if(!voice){
+  if(waitForVoices){
+   pendingVoice={message,request};
+   window.setTimeout(()=>{
+    if(pendingVoice?.request!==request)return;
+    pendingVoice=null;
+    playVoice(message,request,false);
+   },750);
+  }else voiceStatus("Chưa tìm thấy giọng tiếng Việt trên thiết bị hoặc trình duyệt.");
+  return;
+ }
+ pendingVoice=null;
+ voiceStatus("");
+ const utterance=new SpeechSynthesisUtterance(message);
+ utterance.lang="vi-VN";
+ utterance.voice=voice;
+ utterance.rate=.9;
+ utterance.onerror=e=>{
+  if(request===speechRequest&&!muted&&!["interrupted","canceled"].includes(e.error))
+   voiceStatus("Không phát được giọng tiếng Việt. Thử bấm Nghe câu.");
+ };
+ window.speechSynthesis.speak(utterance);
+}
+
+controls();
+
+function controls(){
+ $("home").onclick = showHome;
+ $("audioToggle").onclick = toggleAudio;
+ updateAudioToggle();
+ window.speechSynthesis?.addEventListener("voiceschanged",()=>{
+  if(pendingVoice)playVoice(pendingVoice.message,pendingVoice.request,true);
+ });
+ $("fullscreen").onclick = async () => {
+  try{
+   if(document.fullscreenElement) await document.exitFullscreen();
+   else await document.documentElement.requestFullscreen();
+  } catch { $("fullscreen").textContent = "Dùng F11 để phóng to"; }
+ };
+ document.addEventListener("fullscreenchange", () => {
+  $("fullscreen").textContent = document.fullscreenElement ? "Thoát toàn màn hình" : "Toàn màn hình";
+ });
+ setInterval(refreshTime,250);
+ showHome();
+}
+function button(label,action,css=""){
+ return '<button type="button" class="'+css+'" data-action="'+action+'">'+label+'</button>';
+}
+function byGroup(i){ return lessons.filter(l=>l.chapter===groups[i]); }
+function showHome(){
+ stopSpeech();
+ if(game)pauseTimer();
+ game = null;
+ resetTheme();
+ $("screen").innerHTML = '<section class="hero"><div class="orbit" aria-hidden="true"><i></i></div><div class="eyebrow" style="margin:0 0 .5rem">KHOA HỌC TỰ NHIÊN</div><h1>Tri thức<br>Khoa học Tự nhiên</h1><p>Luyện theo bài hoặc ôn theo chương. Quan sát mô hình, chọn đáp án và giải bài tập cùng lớp.</p></section><div class="catalog"><nav class="card" aria-label="Chọn chương"><h2>Chương</h2><div class="chapterlist">'+groupNames.map((name,i)=>'<button type="button" data-group="'+i+'" aria-pressed="'+(i===groupIndex)+'">'+esc(name)+'</button>').join("")+'</div></nav><section class="card" id="chapter"></section></div>';
+ document.querySelectorAll("[data-group]").forEach(b=>b.onclick=()=>{
+  groupIndex=Number(b.dataset.group);
+  document.querySelectorAll("[data-group]").forEach(item=>item.setAttribute("aria-pressed",String(item===b)));
+  drawChapter();
+ });
+ drawChapter();
+}
+function drawChapter(){
+ const list=byGroup(groupIndex);
+ $("chapter").innerHTML = '<h2>'+esc(groupNames[groupIndex])+'</h2><div class="row">'+button("Ôn tập chủ đề", "review", "primary")+button("Nghe hướng dẫn","intro")+button("Dừng đọc","stop")+'<span id="voiceStatus" class="muted" role="status"></span></div><ol class="lessonlist">'+list.map(l=>'<li><button class="lesson" data-lesson="'+l.id+'"><span class="lesson-swatch" aria-hidden="true" style="--swatch:'+themeHues[l.id-1]+'"></span><span class="number">Bài '+l.id+'</span><span class="title">'+esc(l.title)+'</span><span aria-hidden="true">→</span></button></li>').join("")+'</ol>';
+ $("chapter").querySelector('[data-action=review]').onclick=()=>start(list,true);
+ $("chapter").querySelector('[data-action=intro]').onclick=()=>speak("Giáo viên chọn bài hoặc chơi ôn tập. Cả lớp có thể thảo luận, trả lời miệng hoặc viết bảng. Giáo viên mở gợi ý khi cần.");
+ $("chapter").querySelector('[data-action=stop]').onclick=()=>stopSpeech();
+ $("chapter").querySelectorAll("[data-lesson]").forEach(b=>b.onclick=()=>start([list.find(l=>l.id===Number(b.dataset.lesson))],false));
+}
+function item(l,index,phase){return {...l.questions[index], phase, lesson:l.id};}
+function start(list,isReview){
+ stopSpeech();
+ const l=list[0];
+ const tasks=isReview ? reviewsV4[groupIndex] : [...l.quiz,l.short,...l.exercises];
+ theme(isReview?null:l.id,groupIndex);
+ game={title:isReview?(groupIndex===0?"Ôn tập · ":"Ôn tập chương · ")+groupNames[groupIndex]:"Bài "+l.id+". "+l.title,tasks,states:tasks.map(()=>newState()),isReview};
+ current=0;
+ retry=false;
+ timerAccumulated=0;
+ timerStarted=0;
+ render(true);
+}
+function newState(){return {hints:0, solved:false, counted:false, revealed:false, wrong:new Set(), picks:[], value:"", labOpen:false};}
+function prepareTask(task,i){
+ if(task.options) task.choices=task.type==="tf"?[...task.options]:rotate(task.options,(i+groupIndex+(task.lesson||0))%task.options.length);
+ if(task.facts) task.defs=rotate(task.facts.map(f=>f.def),1);
+}
+function rotate(items,n){return items.slice(n).concat(items.slice(0,n));}
+function entry(){
+ const main=game.tasks[current];
+ if(!game.states[current].follow){
+  const l=lessons[(main.lesson || byGroup(groupIndex)[0].id)-1];
+  const pair=nearPairs[l.id-1].map(i=>i-1);
+  const original=l.questions.findIndex(q=>q.id===main.id);
+  const alt=pair.find(i=>i!==original);
+  game.states[current].follow=main.phase>=2&&main.id!==l.application.id ? {...l.application,phase:2,lesson:l.id} : item(l,alt,main.phase===0?0:1);
+  game.states[current].followState=newState();
+ }
+ const state=game.states[current];
+ return retry?[state.follow,state.followState]:[main,state];
+}
+function go(i){
+ stopSpeech();
+ retry=false;
+ current=i;
+ render(true);
+}
+function render(openedQuestion=false){
+ if(current===game.tasks.length){finish();return;}
+ const [q,s]=entry();
+ prepareTask(q,current);
+ const lab=q.type==="lab";
+ const title=retry?"Câu luyện lại":q.type==="short"?"Trả lời ngắn":q.type==="oral"?"Bài tập vận dụng":q.type==="tf"?"Đúng / Sai":phases[q.phase];
+ const context=game.isReview && q.lesson?" · Bài "+q.lesson:"";
+ const taskButton=(task,i)=>'<button type="button" title="'+esc(task.prompt)+'" aria-label="Câu '+(i+1)+'" aria-pressed="'+(i===current)+'" class="'+(game.states[i].solved?"done":"")+'" data-jump="'+i+'">'+(i+1)+'</button>';
+ const taskNavigation='<nav class="questionlist" aria-label="Chọn câu">'+game.tasks.map(taskButton).join("")+'</nav>';
+ $("screen").innerHTML='<p class="crumb">Khoa học tự nhiên / '+esc(groupNames[groupIndex])+'</p><section class="sessionHead"><div><h1>'+esc(game.title)+'</h1><span class="muted">Câu '+(current+1)+' / '+game.tasks.length+'</span></div><div class="row">'+button("Nghe câu","read")+button("Nghe hướng dẫn","guide")+button("Dừng đọc","stop")+'</div></section><span id="voiceStatus" role="status" class="muted"></span><details class="settings" '+(settings.score||settings.timer?'open':'')+'><summary>Điểm và đồng hồ</summary><div class="row"><label><input id="scoreToggle" type="checkbox" '+(settings.score?"checked":"")+'> Hiện điểm</label><label><input id="timerToggle" type="checkbox" '+(settings.timer?"checked":"")+'> Hiện đồng hồ</label><span id="score" aria-live="polite"></span><span id="clock"></span>'+button(timerStarted?"Tạm dừng":"Chạy","timer")+'</div></details>'+taskNavigation+'<section class="card question"><div class="eyebrow">'+esc(title+context)+'</div><h2 id="questionTitle" tabindex="-1">'+esc(q.prompt)+'</h2>'+questionBody(q,s)+'<div id="feedback" class="feedback" aria-live="polite" hidden></div><div id="hints" class="hint" hidden></div><div class="actions">'+button("Mở gợi ý","hint")+button(q.type==="oral"?"Hiện lời giải":lab?"Hiện giải thích":"Hiện đáp án","reveal")+((s.solved||s.revealed||s.wrong.size||retry)?button(retry?"Về câu đang học":"Câu luyện lại","retry"):"")+'</div></section><nav class="nav" aria-label="Điều hướng nhiệm vụ">'+button("← Câu trước","previous","quiet")+button("Bỏ qua","skip","quiet")+button(current+1===game.tasks.length?"Kết thúc":"Câu tiếp →","next","primary")+'</nav>';
+ document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>go(Number(b.dataset.jump)));
+ document.querySelectorAll("#screen [data-action]").forEach(b=>b.onclick=()=>act(b.dataset.action,q,s,b));
+ document.querySelectorAll("[data-option]").forEach(b=>b.onclick=()=>checkOption(q,s,Number(b.dataset.option)));
+ document.querySelectorAll("[data-pick]").forEach(b=>b.onchange=()=>{
+  s.picks[Number(b.dataset.pick)]=b.value;
+  b.removeAttribute("aria-invalid");
+ });
+ $("scoreToggle").onchange=e=>{settings.score=e.target.checked;refreshScore();};
+ $("timerToggle").onchange=e=>{settings.timer=e.target.checked;if(!settings.timer)pauseTimer();refreshTime();};
+ document.querySelector('[data-action=previous]').disabled=current===0;
+ 
+ if($("shortAnswer")){
+  $("shortAnswer").oninput=e=>{s.value=e.target.value.replace(/[^0-9]/g,"").slice(0,4);e.target.value=s.value;};
+  $("shortAnswer").onkeydown=e=>{if(e.key==="Enter")checkShort(q,s);};
+ }
+ if(s.labOpen&&q.lesson)setupLab(lessons[q.lesson-1]);
+ showHints(q,s);
+ if(s.revealed||s.solved) feedback(q,s);
+ refreshScore();
+ refreshTime();
+ if(openedQuestion){
+  $("questionTitle").focus({preventScroll:true});
+  if(!muted)speak(q.prompt);
+ }
+}
+function questionBody(q,s){
+ if(q.options) return modelVisual(q.model)+questionVisual(q)+'<div class="optiongrid">'+q.choices.map((opt,i)=>'<button type="button" data-option="'+i+'"'+(s.solved||s.revealed?' disabled':'')+' class="'+((s.solved||s.revealed)&&opt===q.answer?'right':s.wrong.has(opt)?'wrong':'')+'">'+(q.type==='tf'?'':'<span class="key">'+String.fromCharCode(65+i)+'</span>')+esc(q.model?opt.split(' · ')[0]:opt)+'</button>').join("")+'</div>';
+ 
+ if(q.type==="short")return modelVisual(q.model)+'<div class="row short-input"><label for="shortAnswer">Câu trả lời</label><input id="shortAnswer" inputmode="numeric" maxlength="4" autocomplete="off" value="'+esc(s.solved||s.revealed?q.answer:s.value)+'" '+(s.solved||s.revealed?"disabled":"")+'>'+((s.solved||s.revealed)?"":button("Kiểm tra","short","primary"))+'</div>';
+ if(q.type==="oral"){
+  const model=labNotes[q.lesson];
+  const diagram=((s.revealed||s.solved)&&q.diagram)?modelVisual({title:"Sơ đồ lời giải",entries:q.diagram.split(" • "),flow:true,solution:q.id}):"";
+  const show=model?'<div class="actions">'+button(s.labOpen?"Thu mô phỏng":"Mô phỏng liên quan","lab")+'</div>':"";
+  const labHtml=(model&&s.labOpen)?'<div class="labbox"><p><strong>Dự đoán.</strong> '+esc(model[0])+'</p><p><strong>Thao tác.</strong> '+esc(model[1])+'</p>'+illustration(lessons[q.lesson-1])+'</div>':"";
+  return '<p class="board-text muted">Thảo luận, tính hoặc trình bày trên bảng.</p>'+show+labHtml+diagram+((s.solved||s.revealed)?"":'<div class="actions">'+button("Xác nhận đúng","judge-right")+button("Ghi nhận sai","judge-wrong")+'</div>');
+ }
+ if(q.type==="lab")return s.labOpen?
+  '<div class="labbox"><p><strong>Thao tác và quan sát.</strong> '+esc(labNotes[q.lesson][1])+'</p>'+illustration(lessons[q.lesson-1])+'</div>':
+  '<p class="board-text muted">Cả lớp nêu dự đoán, sau đó mở mô hình để kiểm tra.</p><div class="actions">'+button("Mở mô hình","lab","primary")+'</div>';
+ if(q.type==="match")return '<div class="match">'+q.facts.map((f,i)=>'<label><strong>'+esc(f.term)+'</strong><select data-pick="'+i+'" '+((s.solved||s.revealed)?"disabled":"")+'><option value="">Chọn mô tả</option>'+q.defs.map((def,j)=>'<option value="'+j+'" '+(String(j)===(s.revealed?String(q.defs.indexOf(f.def)):s.picks[i])?'selected':'')+'>'+esc(def)+'</option>').join("")+'</select></label>').join("")+'</div><div class="actions">'+button("Kiểm tra cặp ghép","match","primary")+'</div>';
+ return '<p class="board-text muted">Nêu câu trả lời trước khi mở đáp án.</p>';
+}
+function act(action,q,s,b){
+ switch(action){
+ case "read": speak(q.prompt+" "+(q.model?(" Các mục quan sát: "+q.model.entries.map((a,i)=>(i+1)+". "+a).join(". ")):"")+" "+(q.choices||[]).map((x,i)=>String.fromCharCode(65+i)+". "+x).join(". ")); break;
+ case "guide": speak(q.type==="short"?"Nhập số lượng hoặc ghi liền số thứ tự tăng dần theo câu hỏi, tối đa bốn chữ số. Sau đó bấm kiểm tra.":q.type==="lab" ? s.labOpen?labNotes[q.lesson][1]:"Nêu dự đoán rồi mở mô hình để kiểm tra." : q.type==="match"?"Chọn một mô tả cho từng mục, rồi bấm kiểm tra cặp ghép.":q.type==="oral"?"Thảo luận hoặc trình bày trên bảng. Giáo viên bấm hiện ý cần đạt để đối chiếu.":"Trao đổi và chọn đáp án. Có thể mở gợi ý hoặc thử lại."); break;
+ case "stop": stopSpeech(); break;
+ case "hint": s.hints=Math.min(2,s.hints+1);showHints(q,s);break;
+ case "reveal":
+  if(q.type==="lab"){
+   const wasOpen=s.labOpen; s.labOpen=true; s.revealed=true;
+   if(wasOpen){feedback(q,s);showRetryButton();} else render();
+  } else {s.revealed=true;render();}
+  break;
+ case "retry": stopSpeech(); retry=!retry;render(true);break;
+ 
+ case "lab": s.labOpen=!s.labOpen;render();break;
+ case "short": checkShort(q,s);break;
+ case "judge-right": if(!s.solved&&!s.revealed)markCorrect(s);break;
+ case "judge-wrong":
+  if(!s.solved&&!s.revealed){s.wrong.add("oral");reportWrong(q,s,"Cùng kiểm tra lại dữ kiện hoặc các bước lập luận rồi thử lại.");}
+  break;
+ case "match": if(!s.solved&&!s.revealed)checkMatch(q,s);break;
+ case "timer":
+  if(!settings.timer){settings.timer=true;$("timerToggle").checked=true;}
+  if(timerStarted)pauseTimer();else timerStarted=Date.now();
+  refreshTime();
+  break;
+ case "previous": go(current-1);break;
+ case "skip": case "next":go(current+1);break;
+ }
+}
+function showHints(q,s){
+ const block=$("hints");
+ if(!s.hints)return;
+ const hints=q.hints||[
+  q.phase===2?"Gạch chân dữ kiện và xác định đại lượng hoặc hiện tượng cần tìm.":"Xác định từ khoá chính trong câu rồi thử loại một lựa chọn.",
+  q.explain
+ ];
+ block.hidden=false;
+ block.innerHTML=hints.slice(0,s.hints).map((h,i)=>'<div><strong>Gợi ý '+(i+1)+'.</strong> '+esc(h)+'</div>').join("");
+}
+function checkShort(q,s){
+ if(s.solved||s.revealed)return;
+ if(!s.value){feedback(q,s,"Nhập số lượng hoặc số thứ tự theo yêu cầu của câu.");return;}
+ if(s.value===q.answer){markCorrect(s);return;}
+ s.wrong.add(s.value);
+ reportWrong(q,s,"Hãy kiểm lại tiêu chí, thứ tự và cách ghi rồi thử lại.");
+}
+function checkOption(q,s,index){
+ if(s.solved||s.revealed)return;
+ const choice=q.choices[index];
+ if(choice===q.answer){markCorrect(s);return;}
+ s.wrong.add(choice);
+ const btn=document.querySelector('[data-option="'+index+'"]');
+ btn.classList.add("wrong");
+ const text=errorNote(q,choice);
+ reportWrong(q,s,text);
+}
+function errorNote(q,choice){
+ const target=q.prompt+" "+q.explain;
+ if(/góc tới|góc phản xạ/i.test(target))return "Thử lại. Xác định pháp tuyến rồi xem góc đang đo với đường nào.";
+ if(/tốc độ|quãng đường|số giây/i.test(target))return "Thử lại. Ghi rõ quãng đường và thời gian tương ứng, chú ý đổi về cùng hệ đơn vị.";
+ if(/tần số|biên độ/i.test(target))return "Thử lại. Biên độ và số dao động trong một giây là hai đại lượng khác nhau.";
+ if(/quang hợp|hô hấp/i.test(target))return "Thử lại. Xác định quá trình đang xét rồi phân biệt nguyên liệu, điều kiện và sản phẩm.";
+ if(/số proton|neutron|electron/i.test(target))return "Thử lại. Phân biệt số proton, neutron và electron trước khi lựa chọn.";
+ return "Thử lại. Đối chiếu từng lựa chọn với dữ kiện hoặc định nghĩa đang xét.";
+}
+function checkMatch(q,s){
+ const complete=q.facts.every((_,i)=>s.picks[i]!==undefined&&s.picks[i]!=="");
+ if(!complete){feedback(q,s,"Hãy chọn mô tả cho tất cả các mục.");return;}
+ let correct=true;
+ q.facts.forEach((f,i)=>{
+  const ok=q.defs[Number(s.picks[i])]===f.def;
+  document.querySelector('[data-pick="'+i+'"]').setAttribute("aria-invalid",String(!ok));
+  correct&&=ok;
+ });
+ if(correct)markCorrect(s);
+ else {s.wrong.add("match");reportWrong(q,s,"Xem lại từ khoá của các cặp được viền sáng rồi thử lại.");}
+}
+function showRetryButton(){
+ if(retry||document.querySelector('[data-action=retry]'))return;
+ const area=document.querySelector('.question .actions:last-child');
+ area.insertAdjacentHTML("beforeend",button("Câu luyện lại","retry"));
+ area.querySelector('[data-action=retry]').onclick=()=>{stopSpeech();retry=true;render(true);};
+}
+function reportWrong(q,s,message){
+ feedback(q,s,"Sai rồi. "+message);
+ showRetryButton();
+ if(!muted)speak("Sai rồi.");
+}
+function markCorrect(s){
+ s.solved=true;
+ s.counted=s.wrong.size===0;
+ render();
+ if(!muted)speak("Chính xác.");
+}
+function feedback(q,s,error){
+ const block=$("feedback");
+ block.hidden=false;
+ block.className="feedback "+(error?"bad":s.solved?"good":"");
+ if(error){block.textContent=error;return;}
+ const lead=s.solved?"Chính xác. ":q.type==="oral"?"Lời giải. ":q.type==="lab"?"Giải thích. ":(q.options||q.type==="short")?"Đáp án. "+q.answer+". ":"Đối chiếu. ";
+ block.textContent=lead+q.explain;
+}
+function refreshScore(){
+ const n=game.states.filter(s=>s.counted).length;
+ if($("score"))$("score").textContent=settings.score?"Điểm: "+n+" (đúng ngay lượt đầu)":"";
+}
+function pauseTimer(){if(timerStarted){timerAccumulated+=Date.now()-timerStarted;timerStarted=0;}}
+function clockText(){
+ const secs=Math.floor((timerAccumulated+(timerStarted?Date.now()-timerStarted:0))/1000);
+ return Math.floor(secs/60)+":"+String(secs%60).padStart(2,"0");
+}
+function refreshTime(){
+ const clock=$("clock");
+ if(!clock)return;
+ clock.textContent=settings.timer?clockText():"";
+ const b=document.querySelector('[data-action=timer]');
+ b.hidden=!settings.timer;
+ b.textContent=timerStarted?"Tạm dừng":"Chạy";
+}
+function finish(){
+ pauseTimer();
+ const n=game.states.filter(s=>s.solved||s.revealed).length;
+ $("screen").innerHTML='<section class="card donebox" style="margin:1.4rem 0"><p class="eyebrow">'+esc(game.title)+'</p><h2>Kết thúc lượt chơi</h2><p>Đã đối chiếu '+n+' / '+game.tasks.length+' nhiệm vụ.</p>'+(settings.timer?'<p>Thời gian '+clockText()+'</p>':'')+'<p id="score"></p><div class="row">'+button("Về câu cuối","last")+button("Chọn bài khác","home","primary")+'</div></section>';
+ $("screen").querySelector('[data-action=last]').onclick=()=>go(game.tasks.length-1);
+ $("screen").querySelector('[data-action=home]').onclick=showHome;
+ refreshScore();
+}
+function labFrame(title,controls){return `<section class="illustration"><div class="lab-controls"><h3>${title}</h3>${controls}</div><div id="lab-stage" aria-live="polite"></div></section>`;}
+function illustration(l){
+ if(l.id===2)return labFrame('Lắp mô hình nguyên tử','<label for="atom-select">Chọn nguyên tử: <select id="atom-select" onchange="drawAtom()"><option value="0">Hydrogen</option><option value="1">Carbon</option><option value="2" selected>Oxygen</option><option value="3">Sodium</option></select></label>','Mô hình minh hoạ sự phân bố electron theo lớp; kích thước và khoảng cách không theo tỉ lệ thật.');
+ if(l.id===8||l.id===9)return labFrame('Cùng quãng đường, ai đến trước?','<label for="speed">Tốc độ: <input id="speed" type="range" min="1" max="10" value="4" oninput="drawSpeed()"><output id="speed-out"></output></label>','Thay tốc độ để xem thời gian đi quãng đường cố định 100 m. Hình biểu diễn các vị trí cách nhau 2 giây, không phải ảnh chụp vật thật.');
+ if(l.id===10)return labFrame('Đọc độ dốc của đồ thị','<label for="graph-speed">Tốc độ không đổi: <input id="graph-speed" type="range" min="0" max="8" value="4" oninput="drawGraph()"><output id="graph-out"></output></label>','Cùng hệ trục và tỉ lệ: đường càng dốc thì tốc độ càng lớn. Tốc độ bằng 0 cho đoạn nằm ngang.');
+ if(l.id===13)return labFrame('Phân biệt biên độ và tần số','<label for="amplitude">Biên độ minh hoạ: <input id="amplitude" type="range" min="10" max="55" value="30" oninput="drawWave()"></label><label for="frequency">Số chu kì trên hình: <input id="frequency" type="range" min="1" max="6" value="3" oninput="drawWave()"></label>','Thay biên độ: sóng cao hơn trên hình, liên hệ âm to hơn. Tăng số chu kì trong cùng khoảng thời gian: tần số lớn hơn, liên hệ âm cao hơn. Hình là đồ thị minh hoạ dao động, không mô tả không khí uốn lượn như sợi dây.');
+ if(l.id===16)return labFrame('Thử định luật phản xạ','<label for="angle">Góc tới: <input id="angle" type="range" min="0" max="75" value="35" oninput="drawReflection()"><output id="angle-out"></output></label>','Cả góc tới và góc phản xạ đều đo với pháp tuyến, không đo với mặt gương. Hai tia trùng nhau khi góc tới bằng 0°.');
+ if(l.id===17)return labFrame('Vật và ảnh đối xứng qua gương','<label for="distance">Khoảng cách từ vật tới gương: <input id="distance" type="range" min="10" max="60" value="30" oninput="drawMirror()"><output id="distance-out"></output></label>','Ảnh ảo sau gương lớn bằng vật, cách gương một khoảng bằng khoảng cách từ vật tới gương.');
+ if(l.id===18)return labFrame('Khám phá hai cực nam châm','<label for="poles">Hai cực đối diện: <select id="poles" onchange="drawMagnets()"><option value="different">Khác tên (S và N)</option><option value="same">Cùng tên (S và S)</option></select></label>','Hình minh hoạ hướng tương tác giữa hai nam châm, không biểu diễn độ lớn lực.');
+ if(l.id===22||l.id===23)return labFrame('Điều kiện cho quang hợp','<div class="row" style="margin:12px 0"><label><input type="checkbox" id="photo-light" checked onchange="drawPhoto()"> Có ánh sáng</label><label><input type="checkbox" id="photo-water" checked onchange="drawPhoto()"> Có nước</label><label><input type="checkbox" id="photo-co2" checked onchange="drawPhoto()"> Có CO₂</label></div>','Mô hình đơn giản cho lá xanh có diệp lục, nhiệt độ phù hợp. Mục đích là nhận biết vai trò các điều kiện, không dùng dự báo tốc độ quang hợp thực tế.');
+
+ if(l.id===24)return labFrame('So sánh hai phần của cùng một lá','<button type="button" id="test-leaf" onclick="drawLeaf(true)">Hiện kết quả thử iodine</button>','');
+ if(l.id===27)return labFrame('So sánh hai mẫu hạt','<button type="button" id="test-seeds" onclick="drawSeeds(true)">Quan sát sau thời gian chờ</button>','');
+ if(l.id===30)return labFrame('Hai con đường vận chuyển','<label for="plant-flow">Quan sát: <select id="plant-flow" onchange="drawPlant()"><option value="wood">Mạch gỗ</option><option value="phloem">Mạch rây</option></select></label>','Sơ đồ minh hoạ giản lược: mạch gỗ chủ yếu đưa nước và khoáng lên; mạch rây đưa chất hữu cơ từ nơi tạo ra đến nơi sử dụng hoặc dự trữ, không chỉ có một chiều cố định.');
+ if(l.id===38)return labFrame('Theo dấu vòng đời bướm','<div class="row" style="margin:12px 0"><button onclick="cycleStep=(cycleStep+3)%4;drawCycle()">← Giai đoạn trước</button><button onclick="cycleStep=(cycleStep+1)%4;drawCycle()">Giai đoạn sau →</button></div>','Bướm trưởng thành sinh sản tạo trứng, bắt đầu thế hệ mới; một cá thể bướm không biến trở lại thành trứng.');
+ return '';
+}
+function svg(content,w=520,h=260){return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Mô hình kiến thức đang quan sát" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#087f8c"/></marker><marker id="orange-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#bd6600"/></marker></defs>${content}</svg>`;}
+let cycleStep=0;
+function setupLab(l){if(l.id===2)drawAtom();if([8,9].includes(l.id))drawSpeed();if(l.id===10)drawGraph();if(l.id===13)drawWave();if(l.id===16)drawReflection();if(l.id===17)drawMirror();if(l.id===18)drawMagnets();if([22,23].includes(l.id))drawPhoto();if(l.id===24)drawLeaf(false);if(l.id===27)drawSeeds(false);if(l.id===30)drawPlant();if(l.id===38)drawCycle();}
+function drawAtom(){const data=[['Hydrogen',1,0],['Carbon',6,6],['Oxygen',8,8],['Sodium',11,12]][+$('atom-select').value], [name,p,n]=data;let left=p,parts='',radii=[55,92,126];for(let k=0;k<3&&left>0;k++){const count=Math.min(left,k===0?2:8);left-=count;const r=radii[k];parts+=`<circle cx="185" cy="145" r="${r}" fill="none" stroke="#8ab9c1" stroke-width="2"/>`;for(let j=0;j<count;j++){const a=2*Math.PI*j/count-Math.PI/2;parts+=`<circle cx="${185+r*Math.cos(a)}" cy="${145+r*Math.sin(a)}" r="6" fill="#087f8c"/>`;}}$('lab-stage').innerHTML=svg(`${parts}<circle cx="185" cy="145" r="29" fill="#ffdb8d" stroke="#a36b10"/><text x="185" y="141" text-anchor="middle" font-size="16">${p}p</text><text x="185" y="160" text-anchor="middle" font-size="16">${n}n</text><text x="345" y="105" font-size="22" fill="#07535d">${name}</text><text x="345" y="142" font-size="19">${p} proton (+)</text><text x="345" y="175" font-size="19">${n} neutron</text><text x="345" y="208" font-size="19">${p} electron (−)</text>`,540,290);}
+function drawSpeed(){const v=+$('speed').value;$('speed-out').textContent=v+' m/s';let content='<line x1="35" y1="100" x2="480" y2="100" stroke="#8ab9c1" stroke-width="4"/><text x="35" y="145" font-size="18">0 m</text><text x="420" y="145" font-size="18">100 m</text>';for(let t=0;t<=10;t+=2){const s=Math.min(100,t*v),x=35+s/100*445;content+=`<circle cx="${x}" cy="100" r="9" fill="#087f8c"/><text x="${x}" y="${t%4===0?65:180}" text-anchor="middle" font-size="17">${t}s</text>`;}$('lab-stage').innerHTML=svg(content+`<text x="260" y="225" text-anchor="middle" font-size="22" fill="#07535d">Thời gian đi hết 100 m: ${(100/v).toLocaleString('vi-VN',{maximumFractionDigits:2})} s</text>`);}
+function drawGraph(){const v=+$('graph-speed').value;$('graph-out').textContent=v+' m/s';let c='';for(let t=0;t<=8;t+=2)c+=`<line x1="${60+t*48}" y1="35" x2="${60+t*48}" y2="220" stroke="#d5e5e8"/><text x="${60+t*48}" y="246" text-anchor="middle" font-size="16">${t}</text>`;for(let s=0;s<=60;s+=20)c+=`<line x1="60" y1="${220-s*2.6}" x2="460" y2="${220-s*2.6}" stroke="#d5e5e8"/><text x="42" y="${226-s*2.6}" text-anchor="end" font-size="16">${s}</text>`;c+=`<path d="M60 25 V220 H480" fill="none" stroke="#315661" stroke-width="2"/><text x="15" y="20" font-size="18">s (m)</text><text x="465" y="268" font-size="18">t (s)</text><path d="M60 220 L444 ${220-v*8*2.6}" stroke="#087f8c" stroke-width="4" fill="none"/><circle cx="444" cy="${220-v*8*2.6}" r="6" fill="#bd6600"/><text x="260" y="300" text-anchor="middle" font-size="20">Sau 8 s: s = ${v} × 8 = ${v*8} m</text>`;$('lab-stage').innerHTML=svg(c,540,320);}
+function drawWave(){const a=+$('amplitude').value,f=+$('frequency').value;let points=[];for(let x=0;x<=460;x+=2)points.push(`${x+30},${115-a*Math.sin(x/460*f*Math.PI*2)}`);$('lab-stage').innerHTML=svg(`<line x1="25" y1="115" x2="495" y2="115" stroke="#8ab9c1" stroke-dasharray="5 5"/><polyline points="${points.join(' ')}" stroke="#087f8c" stroke-width="3" fill="none"/><line x1="30" y1="45" x2="30" y2="190" stroke="#315661"/><text x="35" y="25" font-size="18">Li độ (minh hoạ)</text><text x="365" y="210" font-size="18">Thời gian →</text><text x="260" y="245" text-anchor="middle" font-size="20">Biên độ: ${a} đơn vị hình vẽ · ${f} chu kì</text>`);}
+function drawReflection(){const angle=+$('angle').value,rad=angle*Math.PI/180,x=165*Math.sin(rad),y=165*Math.cos(rad);$('angle-out').textContent=angle+'°';$('lab-stage').innerHTML=svg(`<rect x="30" y="218" width="460" height="9" rx="3" fill="#b7d9e0"/><line x1="260" y1="20" x2="260" y2="220" stroke="#8aa8b0" stroke-dasharray="6 5"/><line x1="${260-x}" y1="${218-y}" x2="260" y2="218" stroke="#bd6600" stroke-width="3" marker-end="url(#orange-arrow)"/><line x1="260" y1="218" x2="${260+x}" y2="${218-y}" stroke="#087f8c" stroke-width="3" marker-end="url(#arrow)"/><text x="25" y="248" font-size="17">Mặt gương</text><text x="270" y="25" font-size="17">Pháp tuyến</text><text x="35" y="38" fill="#9d5300" font-size="18">Tia tới</text><text x="390" y="65" fill="#07535d" font-size="18">Tia phản xạ</text><text x="260" y="283" text-anchor="middle" font-size="22">i = ${angle}° · i′ = ${angle}°</text>`,520,305);}
+function drawMirror(){const d=+$('distance').value,scale=3;$('distance-out').textContent=d+' cm';$('lab-stage').innerHTML=svg(`<line x1="260" y1="25" x2="260" y2="210" stroke="#8ab9c1" stroke-width="7"/><text x="260" y="245" text-anchor="middle" font-size="18">Gương</text><path d="M${260-d*scale} 190 V85 l-10 15 m10-15 l10 15" fill="none" stroke="#bd6600" stroke-width="5"/><path d="M${260+d*scale} 190 V85 l-10 15 m10-15 l10 15" fill="none" stroke="#087f8c" stroke-width="5" stroke-dasharray="7 3"/><text x="${260-d*scale}" y="65" text-anchor="middle" font-size="19">Vật</text><text x="${260+d*scale}" y="65" text-anchor="middle" font-size="19">Ảnh ảo</text><text x="110" y="225" font-size="18">${d} cm</text><text x="360" y="225" font-size="18">${d} cm</text><text x="260" y="280" text-anchor="middle" font-size="20">Khoảng cách vật – ảnh: ${2*d} cm</text>`,520,305);}
+function drawMagnets(){const same=$('poles').value==='same';$('lab-stage').innerHTML=svg(`<rect x="30" y="65" width="90" height="70" fill="#b94b4b" rx="5"/><rect x="120" y="65" width="90" height="70" fill="#287b9e" rx="5"/><rect x="310" y="65" width="90" height="70" fill="${same?'#287b9e':'#b94b4b'}" rx="5"/><rect x="400" y="65" width="90" height="70" fill="${same?'#b94b4b':'#287b9e'}" rx="5"/><g fill="white" font-size="30" text-anchor="middle"><text x="75" y="111">N</text><text x="165" y="111">S</text><text x="355" y="111">${same?'S':'N'}</text><text x="445" y="111">${same?'N':'S'}</text></g><text x="260" y="112" text-anchor="middle" font-size="28">${same?'← →':'→ ←'}</text><text x="260" y="200" text-anchor="middle" font-size="25">${same?'Cùng tên → Đẩy nhau':'Khác tên → Hút nhau'}</text>`);}
+function drawPhoto(){const light=$('photo-light').checked,water=$('photo-water').checked,co2=$('photo-co2').checked,ok=light&&water&&co2;$('lab-stage').innerHTML=`<div class="diagram-steps"><span>${water?'💧':'—'}<br>Nước</span><span>+</span><span>${co2?'☁':'—'}<br>CO₂</span><span>${light?'☀️':'🌑'}<br>${light?'Có sáng':'Thiếu sáng'}</span><span>🌿<br>Lá xanh</span></div><div class="notice" role="status">${ok?'✓ Đủ các điều kiện đang xét: cây có thể quang hợp tạo chất hữu cơ và giải phóng oxygen.':'Đang thiếu '+[!light?'ánh sáng':'',!water?'nước':'',!co2?'CO₂':''].filter(Boolean).join(', ')+'. Quang hợp không thể tiếp tục bình thường khi điều kiện cần bị thiếu.'}</div>`;}
+function drawPlant(){const wood=$('plant-flow').value==='wood';$('lab-stage').innerHTML=svg(`<rect x="248" y="80" width="24" height="130" fill="#b7d49a"/><ellipse cx="190" cy="85" rx="70" ry="28" fill="#bfe4c8" transform="rotate(25 190 85)"/><ellipse cx="328" cy="70" rx="70" ry="28" fill="#bfe4c8" transform="rotate(-25 328 70)"/><path d="M260 210 L200 245 M260 210 L260 252 M260 210 L320 245" stroke="#957044" stroke-width="7" fill="none"/><path d="${wood?'M260 210 V95':'M310 90 L260 120 V205'}" stroke="${wood?'#087f8c':'#bd6600'}" stroke-width="5" fill="none" marker-end="url(#${wood?'arrow':'orange-arrow'})"/><text x="25" y="160" font-size="22">${wood?'Nước + khoáng':'Chất hữu cơ'}</text><text x="345" y="170" font-size="20">${wood?'Từ rễ lên lá':'Từ lá tới nơi cần'}</text><text x="260" y="290" text-anchor="middle" font-size="22">${wood?'Mạch gỗ':'Mạch rây'}</text>`,540,315);}
+function drawCycle(){const stages=[['🥚','Trứng','Trứng được tạo sau sinh sản của bướm trưởng thành.'],['🐛','Ấu trùng','Sâu bướm ăn và sinh trưởng, tăng kích thước.'],['🟤','Nhộng','Giai đoạn biến đổi trước khi thành bướm trưởng thành.'],['🦋','Trưởng thành','Bướm trưởng thành sinh sản tạo thế hệ tiếp theo.']];$('lab-stage').innerHTML=`<div class="diagram-steps">${stages.map((s,i)=>`<span style="${i===cycleStep?'border:2px solid var(--teal);background:var(--sky)':''}"><span style="font-size:30px;display:block">${s[0]}</span>${s[1]}</span>`).join('')}</div><p style="font-size:19px;color:var(--ink)"><b>${stages[cycleStep][1]}:</b> ${stages[cycleStep][2]}</p>`;}
+function questionVisual(q){
+ const figures={
+ '10-2':{alt:'Đồ thị quãng đường theo thời gian: đoạn thẳng từ 0 giây, 0 mét đến 4 giây, 20 mét.',markup:svg('<path d="M65 30 V195 H455" fill="none" stroke="#315661" stroke-width="2"/><path d="M65 195 L380 65" fill="none" stroke="#087f8c" stroke-width="5"/><path d="M65 65 H380 V195" fill="none" stroke="#8ab9c1" stroke-dasharray="6 5"/><circle cx="380" cy="65" r="6" fill="#bd6600"/><text x="65" y="220" text-anchor="middle" font-size="18">0</text><text x="380" y="220" text-anchor="middle" font-size="18">4</text><text x="52" y="70" text-anchor="end" font-size="18">20</text><text x="25" y="24" font-size="19">s (m)</text><text x="445" y="220" font-size="19">t (s)</text>',520,240)},
+ '16-3':{alt:'Tia tới hợp với mặt gương góc 20 độ; đường nét đứt là pháp tuyến tại điểm tới.',markup:svg('<rect x="30" y="160" width="455" height="8" fill="#b7d9e0"/><path d="M285 20 V160" fill="none" stroke="#718f98" stroke-width="2" stroke-dasharray="6 5"/><path d="M65 80 L285 160" fill="none" stroke="#bd6600" stroke-width="4" marker-end="url(#orange-arrow)"/><path d="M209 160 Q210 147 214 134" fill="none" stroke="#9d5300" stroke-width="2"/><text x="182" y="151" text-anchor="end" font-size="20">20°</text><text x="298" y="40" font-size="18">Pháp tuyến</text><text x="44" y="64" font-size="18">Tia tới</text><text x="360" y="191" font-size="18">Mặt gương</text>',520,210)},
+ '17-4':{alt:'Vật ở trước gương 20 cm; ảnh ảo nằm phía đối diện, cách gương một khoảng chưa biết.',markup:svg('<rect x="258" y="18" width="6" height="152" fill="#b7d9e0"/><path d="M115 140 V52 l-10 15 m10-15 l10 15" fill="none" stroke="#bd6600" stroke-width="5"/><path d="M405 140 V52 l-10 15 m10-15 l10 15" fill="none" stroke="#087f8c" stroke-width="5" stroke-dasharray="6 4"/><path d="M115 154 H259 M264 154 H405" stroke="#718f98" stroke-dasharray="5 4"/><text x="115" y="32" text-anchor="middle" font-size="19">Vật</text><text x="405" y="32" text-anchor="middle" font-size="19">Ảnh ảo</text><text x="187" y="185" text-anchor="middle" font-size="19">20 cm</text><text x="334" y="185" text-anchor="middle" font-size="19">?</text>',520,205)},
+ '24-3':{alt:'Một phần lá được che bằng giấy đen, phần còn lại nhận ánh sáng. Hình mô tả bố trí trước khi thử với iodine.',markup:svg('<ellipse cx="258" cy="93" rx="178" ry="61" fill="#bfe4c8" stroke="#3a7856" stroke-width="3"/><line x1="50" y1="93" x2="433" y2="93" stroke="#43835f" stroke-width="3"/><rect x="230" y="24" width="66" height="142" rx="4" fill="#263940"/><text x="260" y="198" text-anchor="middle" font-size="18">Giấy đen che hai mặt</text><path d="M365 9 L365 41" stroke="#bd6600" stroke-width="3" marker-end="url(#orange-arrow)"/><text x="397" y="23" font-size="18">Ánh sáng</text>',520,215)}
+ };
+ const f=figures[q.id];return f?`<div class="question-visual" role="img" aria-label="${esc(f.alt)}">${f.markup.replace('role="img" aria-label="Mô hình kiến thức đang quan sát"','aria-hidden="true"')}</div>`:'';
+}
+
+function drawLeaf(tested){
+ const color=tested?'#343379':'#79a860';
+ $('lab-stage').innerHTML=svg('<ellipse cx="260" cy="105" rx="160" ry="72" fill="'+color+'"/><clipPath id="leaf-outline"><ellipse cx="260" cy="105" rx="160" ry="72"/></clipPath><rect x="100" y="30" width="160" height="150" fill="'+(tested?'#c59650':'#263a32')+'" clip-path="url(#leaf-outline)"/><path d="M100 105 H421" stroke="#eee2b8" stroke-width="2"/><text x="175" y="207" text-anchor="middle" font-size="20">Phần bị che</text><text x="340" y="207" text-anchor="middle" font-size="20">Phần được chiếu sáng</text>',520,222)+(tested?'<p role="status">Phần từng bị che có màu vàng nâu. Phần được chiếu sáng có màu xanh tím.</p>':'');
+}
+function drawSeeds(waited){
+ $('lab-stage').innerHTML=svg('<path d="M35 39 V172 H230 V39 Z M291 39 V172 H485 V39 Z" stroke="#486752" fill="#e0f0e8" stroke-width="3"/><path d="M48 140 H216 V162 H48 Z" fill="'+(waited?'#eff0cd':'#bce2dc')+'"/><path d="M304 140 H472 V162 H304 Z" fill="#bce2dc"/><path d="M95 95 H172 M350 95 H431" stroke="#a4774a" stroke-width="14" stroke-linecap="round"/><path d="M112 90 q5 -30 22 -25 M152 91 q6 -30 25 -20" stroke="#56804d" stroke-width="5" fill="none"/><text x="131" y="205" text-anchor="middle" font-size="20">Hạt nảy mầm</text><text x="391" y="205" text-anchor="middle" font-size="20">Hạt đã luộc để nguội</text>',520,220)+(waited?'<p role="status">Nước vôi trong ở bình hạt nảy mầm vẩn đục. Bình đối chứng ít thay đổi.</p>':'<p>Nước vôi trong ở cả hai bình chưa có vẩn đục.</p>');
+}
+
+function modelVisual(model){
+ if(!model)return "";
+ const figure=model.solution==="10-practice-2" ? solvedGraph(false) : model.solution==="10-practice-3" ? solvedGraph(true) : model.lesson===10 ? graphFigure() : model.lesson===13 ? waveFigure() :
+  model.lesson===16 ? rayFigure() : model.lesson===17 ? mirrorFigure() : "";
+ return '<figure class="model-board'+(figure&&!model.flow?' model-with-svg':'')+'"><figcaption>'+esc(model.title)+'</figcaption>'+figure+
+ '<div class="'+(model.flow?"solution-model":"model-cards")+'">'+model.entries.map((entry,i)=>{
+  const illustration=model.lesson===2?atomMini(entry):model.lesson===18?magnetMini(entry):"";
+  return '<div class="model-item">'+(model.flow?"":'<span class="model-num" aria-label="Mục '+(i+1)+'">'+(i+1)+'</span>')+
+  '<div>'+illustration+flowParts(entry)+'</div></div>';
+ }).join("")+'</div></figure>';
+}
+function flowParts(entry){
+ const parts=entry.split(/\s*→\s*/);
+ if(parts.length===1)return '<span>'+esc(entry)+'</span>';
+ return '<span class="flow">'+parts.map((p,i)=>(i?'<span aria-hidden="true" class="flow-arrow">→</span>':'')+'<span class="flow-node">'+esc(p)+'</span>').join("")+'</span>';
+}
+function modelSvg(content,width,height,description){
+ return '<svg class="model-svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+esc(description)+'">'+content+'</svg>';
+}
+function atomMini(entry){
+ const [core,shells]=entry.split(" → ");
+ const shellCounts=shells.match(/\d+/g).map(Number);
+ let content='<circle cx="84" cy="53" r="11" fill="#c37328"/>';
+ shellCounts.forEach((count,i)=>{
+  const radius=20+i*13;
+  content+='<circle cx="84" cy="53" r="'+radius+'" fill="none" stroke="#91b8a0"/>';
+  for(let e=0;e<count;e++){
+   const angle=2*Math.PI*e/count-Math.PI/2;
+   content+='<circle cx="'+(84+Math.cos(angle)*radius)+'" cy="'+(53+Math.sin(angle)*radius)+'" r="3.3" fill="#178371"/>';
+  }
+ });
+ return modelSvg(content,168,106,core+", "+shells);
+}
+function magnetMini(entry){
+ const poles=entry.match(/[NS]/g);
+ const pairs=[[poles[0]==="N"?"S":"N",poles[0]],[poles[1],poles[1]==="N"?"S":"N"]];
+ return modelSvg(pairs.map((pair,i)=>pair.map((p,j)=>{
+  const x=8+i*109+j*37;
+  return '<rect x="'+x+'" y="7" width="37" height="35" rx="3" fill="'+(p==="N"?"#a94237":"#245d80")+'"/><text x="'+(x+18)+'" y="31" text-anchor="middle" fill="#fff" font-size="18">'+p+'</text>';
+ }).join("")).join(""),200,50,entry);
+}
+function graphFigure(){
+ const points=[[46,117,"A"],[151,69,"B"],[257,69,"C"],[363,21,"D"]];
+ return modelSvg('<path d="M46 10 V117 H392" fill="none" stroke="#153d34" stroke-width="2"/>'+
+ '<path d="M46 69 H257 M46 21 H363 M151 69 V117 M257 69 V117 M363 21 V117" fill="none" stroke="#89a694" stroke-dasharray="4 4"/>'+
+ '<path d="M46 117 L151 69 L257 69 L363 21" stroke="#26765c" stroke-width="4" fill="none"/>'+
+ '<g font-size="13" fill="#143a32"><text x="54" y="12">s (m)</text><text x="382" y="143">t (s)</text><text x="26" y="74">6</text><text x="19" y="26">12</text><text x="40" y="140">0</text><text x="145" y="140">2</text><text x="251" y="140">4</text><text x="357" y="140">6</text></g>'+
+ points.map(([x,y,p])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#a75825"/><text x="'+(x+8)+'" y="'+(y-8)+'" fill="#143a32" font-size="14">'+p+'</text>').join(""),420,150,"Đồ thị quãng đường thời gian với bốn điểm A, B, C, D. Số đọc ở các thẻ dưới hình.");
+}
+function waveFigure(){
+ const data=[[2,6],[4,6],[2,18],[5,12]];
+ let content="";
+ data.forEach(([count,amp],i)=>{
+  const x0=(i%2)*205+22,y0=Math.floor(i/2)*62+30;
+  const dots=Array.from({length:161},(_,x)=>(x0+x)+","+(y0-amp*Math.sin(x/160*count*2*Math.PI)).toFixed(2)).join(" ");
+  content+='<line x1="'+x0+'" y1="'+y0+'" x2="'+(x0+160)+'" y2="'+y0+'" stroke="#8eaf9a" stroke-dasharray="3 3"/><polyline points="'+dots+'" fill="none" stroke="#168371" stroke-width="2"/><text x="'+(x0-15)+'" y="'+(y0+5)+'" font-size="13">'+String.fromCharCode(65+i)+'</text>';
+ });
+ return modelSvg(content,420,122,"Bốn đồ thị dao động có cùng độ dài cửa sổ thời gian.");
+}
+function rayFigure(){
+ return modelSvg('<path d="M40 105 H377" stroke="#527b6a" stroke-width="6"/><path d="M208 9 V111" stroke="#708e7d" stroke-dasharray="4 4"/><path d="M90 23 L208 105" stroke="#b8671f" stroke-width="3"/><path d="M208 105 L326 23" stroke="#168371" stroke-width="3"/><path d="M196 91 L208 105 L190 98" fill="#b8671f"/><path d="M313 28 L326 23 L318 37" fill="#168371"/><g font-size="13"><text x="48" y="21">Tia tới</text><text x="274" y="17">Tia phản xạ</text><text x="216" y="45">Pháp tuyến</text><text x="292" y="131">Mặt gương</text></g>',420,138,"Tia tới, tia phản xạ và pháp tuyến qua điểm tới trên gương phẳng.");
+}
+function mirrorFigure(){
+ return modelSvg('<path d="M211 13 V77" stroke="#5a9b9d" stroke-width="5"/><path d="M70 66 V27 l-6 8 m6-8 l6 8" fill="none" stroke="#b3682d" stroke-width="3"/><path d="M353 66 V27 l-6 8 m6-8 l6 8" fill="none" stroke="#1e7d68" stroke-width="3" stroke-dasharray="4 3"/><path d="M70 64 H353" stroke="#43695a" stroke-dasharray="4 4"/><g font-size="14"><text x="57" y="20">Vật</text><text x="298" y="20">Điểm sau gương</text><text x="187" y="97">Gương</text></g>',420,103,"Sơ đồ vị trí vật và điểm sau gương. Đọc khoảng cách trong từng mục để xác định cặp đối xứng.");
+}
+
+function solvedGraph(withStop){
+ const points=withStop?[[0,0],[4,12],[7,12]]:[[0,0],[3,9],[6,18],[8,24]];
+ const final=points.at(-1);
+ const x=t=>55+t*315/final[0];
+ const y=d=>122-d*95/final[1];
+ let plot='<path d="M55 10 V122 H388" fill="none" stroke="#315d50" stroke-width="2"/><g font-size="14"><text x="62" y="13">s (m)</text><text x="386" y="147">t (s)</text></g>';
+ for(const [t,d] of points){
+  plot+='<path d="M'+x(t)+' '+y(d)+' V122 M55 '+y(d)+' H'+x(t)+'" fill="none" stroke="#91ad9a" stroke-dasharray="4 4"/>';
+  plot+='<text x="'+x(t)+'" y="145" text-anchor="middle" font-size="14">'+t+'</text>';
+  if(d>0&&(withStop?t===4:true))plot+='<text x="44" y="'+(y(d)+5)+'" text-anchor="end" font-size="14">'+d+'</text>';
+ }
+ plot+='<polyline points="'+points.map(([t,d])=>x(t)+','+y(d)).join(' ')+'" fill="none" stroke="#237759" stroke-width="4"/>';
+ for(const [t,d] of points)plot+='<circle cx="'+x(t)+'" cy="'+y(d)+'" r="4" fill="#b66825"/>';
+ return modelSvg(plot,420,155,withStop?'Đường tăng từ 0 đến 4 giây, sau đó nằm ngang ở 12 m đến 7 giây.':'Đường thẳng tăng từ gốc đến điểm 8 giây, 24 m.');
+}
+
+</script>
+</body>
+</html>
